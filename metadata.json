@@ -1,0 +1,6 @@
+{
+  "name": "Smile Gallery Dental Center",
+  "description": "Cosmetic, orthodontic, and restorative dental center on Arabian Gulf Street, Salmiya, Kuwait. Explore before-and-after smile galleries and book online or call 2226 8255.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
