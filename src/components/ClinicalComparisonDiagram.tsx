@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import { Language } from '../data/clinicData';
 
 interface ClinicalComparisonDiagramProps {
+  lang: Language;
   variant: 'whitening' | 'implant';
   title: string;
 }
 
 export function ClinicalComparisonDiagram({
+  lang,
   variant,
   title,
 }: ClinicalComparisonDiagramProps) {
@@ -13,11 +16,11 @@ export function ClinicalComparisonDiagram({
 
   if (variant === 'whitening') {
     const shades = [
-      { code: 'B1', hex: '#FAF8F2', label: 'Target Result' },
-      { code: 'A1', hex: '#F5F0DF', label: 'Natural Bright' },
-      { code: 'A2', hex: '#EFE5C8', label: 'Mid Tone' },
-      { code: 'A3', hex: '#E5D5AC', label: 'Warm Enamel' },
-      { code: 'A3.5', hex: '#D8C290', label: 'Baseline' },
+      { code: 'B1', hex: '#FAF8F2' },
+      { code: 'A1', hex: '#F5F0DF' },
+      { code: 'A2', hex: '#EFE5C8' },
+      { code: 'A3', hex: '#E5D5AC' },
+      { code: 'A3.5', hex: '#D8C290' },
     ];
 
     return (
@@ -28,35 +31,31 @@ export function ClinicalComparisonDiagram({
         >
           <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-3">
             <div>
-              <p className="text-xs font-medium text-slate-500">VITA Classical Shade Mapping</p>
+              <p className="text-xs font-medium text-slate-500">
+                {lang === 'ar' ? 'قياس التدرج اللوني VITA' : 'VITA Classical Shade Mapping'}
+              </p>
               <p className="text-sm font-semibold text-[#0F172A] mt-0.5 tabular-nums">
-                {stage === 'before' ? 'Baseline Shade: A3.5' : 'Post-Laser Result: B1 (+6 Shades)'}
+                {stage === 'before'
+                  ? lang === 'ar'
+                    ? 'الدرجة الأولية: A3.5'
+                    : 'Baseline Shade: A3.5'
+                  : lang === 'ar'
+                    ? 'النتيجة بعد الليزر: B1 (+6 درجات)'
+                    : 'Post-Laser Result: B1 (+6 Shades)'}
               </p>
             </div>
             <span className="text-xs font-medium text-[#0F766E] tabular-nums">
-              480nm Diode Protocol
+              {lang === 'ar' ? 'بروتوكول ليزر 480nm' : '480nm Diode Protocol'}
             </span>
           </div>
 
-          {/* Tooth crown shade visual */}
           <div className="flex items-center justify-center gap-6 py-4">
-            <svg
-              viewBox="0 0 220 96"
-              className="w-full max-w-[260px] h-auto"
-              role="img"
-              aria-label={
-                stage === 'before'
-                  ? 'Dental shade diagram showing baseline A3.5 enamel tone'
-                  : 'Dental shade diagram showing whitened B1 enamel tone'
-              }
-            >
-              {/* Subtle gumline arc */}
+            <svg viewBox="0 0 220 96" className="w-full max-w-[260px] h-auto" role="img" aria-label={title}>
               <path
                 d="M14 26 Q60 12 110 22 Q160 12 206 26 L206 10 L14 10 Z"
                 fill="#F4CFD4"
                 opacity="0.7"
               />
-              {/* Four anterior crowns */}
               {[
                 { x: 24, w: 38, h: 58 },
                 { x: 66, w: 42, h: 64 },
@@ -79,8 +78,7 @@ export function ClinicalComparisonDiagram({
             </svg>
           </div>
 
-          {/* Shade gradient strip */}
-          <div className="grid grid-cols-5 gap-2">
+          <div dir="ltr" className="grid grid-cols-5 gap-2">
             {shades.map((s) => {
               const active =
                 (stage === 'before' && s.code === 'A3.5') ||
@@ -116,7 +114,7 @@ export function ClinicalComparisonDiagram({
                   : 'text-slate-600 hover:text-[#0F172A]'
               }`}
             >
-              Before (A3.5)
+              {lang === 'ar' ? 'قبل (A3.5)' : 'Before (A3.5)'}
             </button>
             <button
               type="button"
@@ -127,11 +125,11 @@ export function ClinicalComparisonDiagram({
                   : 'text-slate-600 hover:text-[#0F172A]'
               }`}
             >
-              After (B1)
+              {lang === 'ar' ? 'بعد (B1)' : 'After (B1)'}
             </button>
           </div>
           <span className="text-xs text-slate-500 whitespace-nowrap shrink-0">
-            Clinical Shade Check
+            {lang === 'ar' ? 'مقارنة درجة اللون' : 'Clinical Shade Check'}
           </span>
         </div>
       </div>
@@ -146,36 +144,28 @@ export function ClinicalComparisonDiagram({
       >
         <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-3">
           <div>
-            <p className="text-xs font-medium text-slate-500">CBCT Guided Implant Diagram</p>
+            <p className="text-xs font-medium text-slate-500">
+              {lang === 'ar' ? 'مخطط الزراعة الموجهة بالأشعة' : 'CBCT Guided Implant Diagram'}
+            </p>
             <p className="text-sm font-semibold text-[#0F172A] mt-0.5">
               {stage === 'before'
-                ? 'Initial Edentulous Space (#46)'
-                : 'Integrated Fixture & Zirconia Crown'}
+                ? lang === 'ar'
+                  ? 'فراغ الضرس المفقود (#46)'
+                  : 'Initial Edentulous Space (#46)'
+                : lang === 'ar'
+                  ? 'الزرعة الموجهة وتاج الزركونيوم'
+                  : 'Integrated Fixture & Zirconia Crown'}
             </p>
           </div>
-          <span className="text-xs font-medium text-[#0F766E] tabular-nums">12-Week Protocol</span>
+          <span className="text-xs font-medium text-[#0F766E] tabular-nums">
+            {lang === 'ar' ? 'خطة 12 أسبوعاً' : '12-Week Protocol'}
+          </span>
         </div>
 
         <div className="flex items-center justify-center py-2">
-          <svg
-            viewBox="0 0 260 130"
-            className="w-full max-w-[280px] h-auto"
-            role="img"
-            aria-label={
-              stage === 'before'
-                ? 'Anatomical diagram showing missing molar space between healthy teeth'
-                : 'Anatomical diagram showing guided dental implant and zirconia crown restoration'
-            }
-          >
-            {/* Alveolar bone base */}
+          <svg viewBox="0 0 260 130" className="w-full max-w-[280px] h-auto" role="img" aria-label={title}>
             <path d="M12 72 Q130 66 248 72 L248 124 L12 124 Z" fill="#F1F5F9" />
-            <path
-              d="M12 72 Q130 66 248 72"
-              fill="none"
-              stroke="#CBD5E1"
-              strokeWidth="1.5"
-            />
-            {/* Adjacent healthy molar left */}
+            <path d="M12 72 Q130 66 248 72" fill="none" stroke="#CBD5E1" strokeWidth="1.5" />
             <rect
               x="28"
               y="28"
@@ -187,8 +177,6 @@ export function ClinicalComparisonDiagram({
               strokeWidth="1.5"
             />
             <path d="M40 72 L46 110 M68 72 L64 110" stroke="#CBD5E1" strokeWidth="5" strokeLinecap="round" />
-
-            {/* Adjacent healthy premolar right */}
             <rect
               x="178"
               y="32"
@@ -201,16 +189,13 @@ export function ClinicalComparisonDiagram({
             />
             <path d="M202 72 L202 108" stroke="#CBD5E1" strokeWidth="6" strokeLinecap="round" />
 
-            {/* Center restoration */}
             {stage === 'after' ? (
               <g>
-                {/* Implant screw */}
                 <rect x="121" y="72" width="18" height="40" rx="3" fill="#64748B" />
                 <line x1="120" y1="80" x2="140" y2="80" stroke="#F8FAFC" strokeWidth="1.5" />
                 <line x1="120" y1="88" x2="140" y2="88" stroke="#F8FAFC" strokeWidth="1.5" />
                 <line x1="120" y1="96" x2="140" y2="96" stroke="#F8FAFC" strokeWidth="1.5" />
                 <line x1="120" y1="104" x2="140" y2="104" stroke="#F8FAFC" strokeWidth="1.5" />
-                {/* Zirconia abutment + crown */}
                 <rect x="123" y="60" width="14" height="12" fill="#0F766E" opacity="0.85" />
                 <rect
                   x="102"
@@ -242,7 +227,7 @@ export function ClinicalComparisonDiagram({
                   fontSize="10"
                   fontFamily="sans-serif"
                 >
-                  8.5 mm gap
+                  8.5 mm
                 </text>
               </g>
             )}
@@ -250,11 +235,11 @@ export function ClinicalComparisonDiagram({
         </div>
 
         <div className="flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
-          <span>3D Surgical Guide</span>
+          <span>{lang === 'ar' ? 'دليل جراحي ثلاثي الأبعاد' : '3D Surgical Guide'}</span>
           <span aria-hidden="true">·</span>
-          <span>Monolithic Zirconia</span>
+          <span>{lang === 'ar' ? 'تاج زركونيوم' : 'Monolithic Zirconia'}</span>
           <span aria-hidden="true">·</span>
-          <span>Occlusal Balanced</span>
+          <span>{lang === 'ar' ? 'توازن إطباقي' : 'Occlusal Balanced'}</span>
         </div>
       </div>
 
@@ -269,7 +254,7 @@ export function ClinicalComparisonDiagram({
                 : 'text-slate-600 hover:text-[#0F172A]'
             }`}
           >
-            Before Scan
+            {lang === 'ar' ? 'قبل الزراعة' : 'Before Scan'}
           </button>
           <button
             type="button"
@@ -280,11 +265,11 @@ export function ClinicalComparisonDiagram({
                 : 'text-slate-600 hover:text-[#0F172A]'
             }`}
           >
-            Final Crown
+            {lang === 'ar' ? 'التاج النهائي' : 'Final Crown'}
           </button>
         </div>
         <span className="text-xs text-slate-500 whitespace-nowrap shrink-0">
-          Toggle Diagnostic Stage
+          {lang === 'ar' ? 'تبديل المرحلة' : 'Toggle Diagnostic Stage'}
         </span>
       </div>
     </div>

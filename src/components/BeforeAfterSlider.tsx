@@ -1,7 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { MoveHorizontal, Maximize2, ImageOff } from 'lucide-react';
+import { Language, UI_COPY } from '../data/clinicData';
 
 interface BeforeAfterSliderProps {
+  lang: Language;
   beforeSrc: string;
   afterSrc: string;
   beforeAlt: string;
@@ -12,6 +14,7 @@ interface BeforeAfterSliderProps {
 }
 
 export function BeforeAfterSlider({
+  lang,
   beforeSrc,
   afterSrc,
   beforeAlt,
@@ -62,11 +65,13 @@ export function BeforeAfterSlider({
 
   return (
     <div className="space-y-3">
+      {/* Keep slider physical coordinates LTR for predictable pointer drag in both EN and AR */}
       <div
         ref={containerRef}
+        dir="ltr"
         role="slider"
         tabIndex={0}
-        aria-label={`Before and after comparison for ${title}`}
+        aria-label={title}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={position}
@@ -79,11 +84,11 @@ export function BeforeAfterSlider({
           tall ? 'aspect-[4/3] lg:aspect-[16/11]' : 'aspect-[4/3]'
         }`}
       >
-        {/* After layer (full width base) */}
+        {/* After layer */}
         {afterError ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-600 p-6 text-center">
             <ImageOff className="w-6 h-6 mb-2 text-slate-400" />
-            <p className="text-sm font-medium text-slate-700">After Clinical Result</p>
+            <p className="text-sm font-medium text-slate-700">{UI_COPY.gallery.afterLabel[lang]}</p>
             <p className="text-xs text-slate-500 mt-1">{title}</p>
           </div>
         ) : (
@@ -97,7 +102,7 @@ export function BeforeAfterSlider({
           />
         )}
 
-        {/* Before layer (clipped horizontally via clipPath so alignment stays pixel-locked) */}
+        {/* Before layer */}
         <div
           className="absolute inset-0"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
@@ -105,7 +110,9 @@ export function BeforeAfterSlider({
           {beforeError ? (
             <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-200 to-slate-300 text-slate-600 p-6 text-center">
               <ImageOff className="w-6 h-6 mb-2 text-slate-500" />
-              <p className="text-sm font-medium text-slate-700">Before Treatment</p>
+              <p className="text-sm font-medium text-slate-700">
+                {UI_COPY.gallery.beforeLabel[lang]}
+              </p>
               <p className="text-xs text-slate-500 mt-1">{title}</p>
             </div>
           ) : (
@@ -120,13 +127,17 @@ export function BeforeAfterSlider({
           )}
         </div>
 
-        {/* Bottom contrast scrim & labels */}
+        {/* Contrast scrim & labels */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/75 via-black/30 to-transparent flex items-end justify-between px-4 pb-3">
-          <span className="text-xs font-medium tracking-wide text-white">Before</span>
-          <span className="text-xs font-medium tracking-wide text-white">After</span>
+          <span className="text-xs font-medium tracking-wide text-white">
+            {UI_COPY.gallery.beforeLabel[lang]}
+          </span>
+          <span className="text-xs font-medium tracking-wide text-white">
+            {UI_COPY.gallery.afterLabel[lang]}
+          </span>
         </div>
 
-        {/* Vertical divider handle */}
+        {/* Divider handle */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 w-0.5 bg-white shadow-[0_0_8px_rgba(15,23,42,0.5)]"
@@ -137,7 +148,7 @@ export function BeforeAfterSlider({
           </div>
         </div>
 
-        {/* Optional fullscreen inspect trigger */}
+        {/* Fullscreen inspect trigger */}
         {onInspect && (
           <button
             type="button"
@@ -146,11 +157,11 @@ export function BeforeAfterSlider({
               e.stopPropagation();
               onInspect();
             }}
-            aria-label={`Inspect ${title} fullscreen`}
+            aria-label={`${UI_COPY.gallery.inspect[lang]} ${title}`}
             className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#0F172A]/80 hover:bg-[#0F172A] rounded-lg backdrop-blur-sm transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <Maximize2 className="w-3.5 h-3.5" />
-            <span>Inspect</span>
+            <span>{UI_COPY.gallery.inspect[lang]}</span>
           </button>
         )}
       </div>
@@ -167,7 +178,7 @@ export function BeforeAfterSlider({
                 : 'text-slate-600 hover:text-[#0F172A]'
             }`}
           >
-            Before
+            {UI_COPY.gallery.beforeLabel[lang]}
           </button>
           <button
             type="button"
@@ -178,7 +189,7 @@ export function BeforeAfterSlider({
                 : 'text-slate-600 hover:text-[#0F172A]'
             }`}
           >
-            Split View
+            {UI_COPY.gallery.splitView[lang]}
           </button>
           <button
             type="button"
@@ -189,12 +200,12 @@ export function BeforeAfterSlider({
                 : 'text-slate-600 hover:text-[#0F172A]'
             }`}
           >
-            After
+            {UI_COPY.gallery.afterLabel[lang]}
           </button>
         </div>
 
         <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap shrink-0">
-          Drag slider · {100 - position}% After
+          {UI_COPY.gallery.dragHint[lang]} · {100 - position}% {UI_COPY.gallery.afterLabel[lang]}
         </span>
       </div>
     </div>

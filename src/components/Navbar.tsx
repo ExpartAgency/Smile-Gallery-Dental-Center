@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { CLINIC_INFO, Language, UI_COPY } from '../data/clinicData';
 
 interface NavbarProps {
+  lang: Language;
+  onChangeLang: (lang: Language) => void;
   onBookClick: () => void;
 }
 
-export function Navbar({ onBookClick }: NavbarProps) {
+export function Navbar({ lang, onChangeLang, onBookClick }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = () => {
@@ -18,9 +21,9 @@ export function Navbar({ onBookClick }: NavbarProps) {
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-sm"
+          className="font-display text-base sm:text-lg font-semibold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] rounded-sm"
         >
-          Smile Gallery Dental Center
+          {CLINIC_INFO.name[lang]}
         </a>
 
         {/* Zone 2: 4 concise single-line nav links */}
@@ -32,25 +35,25 @@ export function Navbar({ onBookClick }: NavbarProps) {
             href="#treatments"
             className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0F766E] transition-colors whitespace-nowrap shrink-0 py-2"
           >
-            Treatments
+            {UI_COPY.nav.treatments[lang]}
           </a>
           <a
             href="#gallery"
             className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0F766E] transition-colors whitespace-nowrap shrink-0 py-2"
           >
-            Before &amp; After
+            {UI_COPY.nav.gallery[lang]}
           </a>
           <a
             href="#specialists"
             className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0F766E] transition-colors whitespace-nowrap shrink-0 py-2"
           >
-            Specialists
+            {UI_COPY.nav.specialists[lang]}
           </a>
           <a
             href="#location"
             className="hover:text-[#0F172A] hover:underline underline-offset-4 decoration-[#0F766E] transition-colors whitespace-nowrap shrink-0 py-2"
           >
-            Salmiya Clinic
+            {UI_COPY.nav.location[lang]}
           </a>
         </nav>
 
@@ -61,14 +64,14 @@ export function Navbar({ onBookClick }: NavbarProps) {
             onClick={onBookClick}
             className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
           >
-            Book Appointment
+            {UI_COPY.nav.bookBtn[lang]}
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? UI_COPY.nav.closeMenu[lang] : UI_COPY.nav.openMenu[lang]}
             className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -76,36 +79,57 @@ export function Navbar({ onBookClick }: NavbarProps) {
         </div>
       </div>
 
-      {/* Compact mobile drawer (only open on click, respects <=15% sticky height at rest) */}
+      {/* Compact mobile drawer */}
       {mobileOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg mb-3">
+            <button
+              type="button"
+              onClick={() => onChangeLang('en')}
+              className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                lang === 'en' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-slate-600'
+              }`}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeLang('ar')}
+              className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                lang === 'ar' ? 'bg-white text-[#0F172A] shadow-sm' : 'text-slate-600'
+              }`}
+            >
+              العربية
+            </button>
+          </div>
+
           <a
             href="#treatments"
             onClick={handleNavClick}
             className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
           >
-            Treatments
+            {UI_COPY.nav.treatments[lang]}
           </a>
           <a
             href="#gallery"
             onClick={handleNavClick}
             className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
           >
-            Before &amp; After
+            {UI_COPY.nav.gallery[lang]}
           </a>
           <a
             href="#specialists"
             onClick={handleNavClick}
             className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
           >
-            Specialists
+            {UI_COPY.nav.specialists[lang]}
           </a>
           <a
             href="#location"
             onClick={handleNavClick}
             className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg"
           >
-            Salmiya Clinic
+            {UI_COPY.nav.location[lang]}
           </a>
           <button
             type="button"
@@ -115,7 +139,7 @@ export function Navbar({ onBookClick }: NavbarProps) {
             }}
             className="w-full mt-2 px-4 py-3 text-sm font-medium text-white bg-[#0F766E] hover:bg-[#115E59] rounded-lg transition-colors cursor-pointer"
           >
-            Book Appointment
+            {UI_COPY.nav.bookBtn[lang]}
           </button>
         </div>
       )}
